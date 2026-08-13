@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Perfect Squares &amp; Square Roots &mdash; Flash Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --coral-deep:#A03F22;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .wrap{
+    width:760px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:40px 44px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .wrap::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  .header{text-align:center; margin-bottom:20px;}
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:34px;
+    line-height:1.1;
+    color:var(--ink);
+    margin:0 0 8px;
+  }
+  .subtitle{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* MODE TOGGLE */
+  .mode-row{
+    display:flex;
+    justify-content:center;
+    margin-bottom:22px;
+  }
+  .mode-toggle{
+    display:inline-flex;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    gap:4px;
+  }
+  .mode-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    background:none;
+    border:none;
+    border-radius:999px;
+    padding:9px 20px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .mode-btn.active{background:var(--sky); color:#fff;}
+
+  /* PROGRESS */
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .progress-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    flex:none;
+    white-space:nowrap;
+  }
+  .progress-bar-bg{
+    flex:1;
+    height:10px;
+    background:#E4EEE2;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-bar{
+    height:100%;
+    background:var(--gold);
+    border-radius:999px;
+    transition:width .25s ease;
+  }
+  .stat-chip{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    border-radius:999px;
+    padding:5px 11px;
+    flex:none;
+    white-space:nowrap;
+  }
+  .stat-know{background:#E3EFE9; color:var(--sky-deep);}
+  .stat-learning{background:#FBEAE3; color:var(--coral-deep);}
+
+  /* CARD */
+  .card-stage{
+    perspective:1400px;
+    margin-bottom:22px;
+  }
+  .flip-card{
+    position:relative;
+    width:100%;
+    height:230px;
+    cursor:pointer;
+  }
+  .flip-inner{
+    position:relative;
+    width:100%; height:100%;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:22px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+  }
+  .face-front{
+    background:var(--card);
+    border:2px solid var(--line);
+  }
+  .face-back{
+    background:var(--ink);
+    transform:rotateY(180deg);
+  }
+  .card-eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 10px;
+  }
+  .face-back .card-eyebrow{color:var(--gold);}
+  .card-main{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:56px;
+    color:var(--ink);
+    margin:0;
+    line-height:1;
+  }
+  .face-back .card-main{color:#fff;}
+  .card-hint{
+    margin:14px 0 0;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+  .face-back .card-note{
+    margin:10px 0 0;
+    font-size:14px;
+    font-weight:700;
+    color:#E4EFE9;
+  }
+  .tap-hint{
+    margin:16px 0 0;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#9BAF9B;
+  }
+  .face-back .tap-hint{color:#7FA294;}
+
+  /* SELF-CHECK BUTTONS */
+  .check-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .check-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    border-radius:14px;
+    padding:13px;
+    border:2px solid transparent;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:transform .1s ease;
+  }
+  .check-btn:active{transform:scale(0.97);}
+  .check-btn svg{width:18px; height:18px;}
+  .btn-learning{
+    background:#FBEAE3;
+    color:var(--coral-deep);
+  }
+  .btn-learning.selected{border-color:var(--coral);}
+  .btn-know{
+    background:#E3EFE9;
+    color:var(--sky-deep);
+  }
+  .btn-know.selected{border-color:var(--sky);}
+
+  /* NAV */
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .nav-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--ink);
+    border-radius:12px;
+    padding:11px 16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .nav-btn:hover{border-color:var(--sky);}
+  .nav-btn svg{width:16px; height:16px;}
+  .nav-btn.shuffle{background:var(--gold); border-color:var(--gold); color:var(--ink);}
+  .counter{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+
+  /* DONE BANNER */
+  .done-banner{
+    display:none;
+    background:var(--ink);
+    border-radius:18px;
+    padding:18px 22px;
+    text-align:center;
+    margin-top:18px;
+  }
+  .done-banner.show{display:block;}
+  .done-banner p{
+    margin:0;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    color:#fff;
+    font-size:14.5px;
+    line-height:1.5;
+  }
+  .done-banner .g{color:var(--gold);}
+  .reset-btn{
+    margin-top:10px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    background:var(--gold);
+    color:var(--ink);
+    border:none;
+    border-radius:999px;
+    padding:8px 18px;
+    cursor:pointer;
+  }
+
+  @media (max-width:520px){
+    .title{font-size:26px;}
+    .card-main{font-size:42px;}
+    .flip-card{height:190px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Flash card practice</p>
+      <h1 class="title">Perfect squares &amp; square roots</h1>
+      <p class="subtitle">Tap a card to flip it. Mark it, then move to the next.</p>
+    </div>
+
+    <div class="mode-row">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="modeRoots" type="button">Square roots (&radic;n)</button>
+        <button class="mode-btn" id="modeSquares" type="button">Squares (n&sup2;)</button>
+      </div>
+    </div>
+
+    <div class="progress-row">
+      <span class="progress-label">Deck progress</span>
+      <div class="progress-bar-bg"><div class="progress-bar" id="progressBar" style="width:0%;"></div></div>
+      <span class="stat-chip stat-know" id="knowChip">0 know it</span>
+      <span class="stat-chip stat-learning" id="learningChip">0 learning</span>
+    </div>
+
+    <div class="card-stage">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-inner">
+          <div class="face face-front">
+            <p class="card-eyebrow" id="frontEyebrow">Square</p>
+            <p class="card-main" id="frontMain">7&sup2;</p>
+            <p class="card-hint" id="frontHint">What does this equal?</p>
+            <p class="tap-hint">Tap to flip</p>
+          </div>
+          <div class="face face-back">
+            <p class="card-eyebrow">Answer</p>
+            <p class="card-main" id="backMain">49</p>
+            <p class="card-note" id="backNote">7 &times; 7 = 49</p>
+            <p class="tap-hint">Tap to flip back</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="check-row">
+      <button class="check-btn btn-learning" id="btnLearning" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Still learning
+      </button>
+      <button class="check-btn btn-know" id="btnKnow" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        I know it
+      </button>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="btnPrev" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        Prev
+      </button>
+      <span class="counter" id="counter">Card 1 of 15</span>
+      <button class="nav-btn shuffle" id="btnShuffle" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        Shuffle
+      </button>
+      <button class="nav-btn" id="btnNext" type="button">
+        Next
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="done-banner" id="doneBanner">
+      <p>You've been through the whole deck! <span class="g" id="doneStat"></span></p>
+      <button class="reset-btn" id="btnReset" type="button">Start over</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  var NUMS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+  var mode = 'roots'; // 'squares' or 'roots'
+  var order = NUMS.slice();
+  var index = 0;
+  var status = {}; // key: mode+'-'+n -> 'know' | 'learning'
+  var seenThisPass = {};
+
+  var flipCard = document.getElementById('flipCard');
+  var frontEyebrow = document.getElementById('frontEyebrow');
+  var frontMain = document.getElementById('frontMain');
+  var frontHint = document.getElementById('frontHint');
+  var backMain = document.getElementById('backMain');
+  var backNote = document.getElementById('backNote');
+  var counter = document.getElementById('counter');
+  var progressBar = document.getElementById('progressBar');
+  var knowChip = document.getElementById('knowChip');
+  var learningChip = document.getElementById('learningChip');
+  var btnKnow = document.getElementById('btnKnow');
+  var btnLearning = document.getElementById('btnLearning');
+  var doneBanner = document.getElementById('doneBanner');
+  var doneStat = document.getElementById('doneStat');
+
+  function statKey(n){ return mode + '-' + n; }
+
+  function renderCard(){
+    flipCard.classList.remove('flipped');
+    var n = order[index];
+    var key = statKey(n);
+
+    if(mode === 'squares'){
+      frontEyebrow.textContent = 'Square';
+      frontMain.innerHTML = n + '&sup2;';
+      frontHint.textContent = 'What does this equal?';
+      backMain.textContent = (n*n);
+      backNote.textContent = n + ' \u00D7 ' + n + ' = ' + (n*n);
+    } else {
+      frontEyebrow.textContent = 'Square root';
+      frontMain.innerHTML = '&radic;' + (n*n);
+      frontHint.textContent = 'What does this equal?';
+      backMain.textContent = n;
+      backNote.textContent = n + ' \u00D7 ' + n + ' = ' + (n*n);
+    }
+
+    counter.textContent = 'Card ' + (index+1) + ' of ' + order.length;
+
+    btnKnow.classList.toggle('selected', status[key] === 'know');
+    btnLearning.classList.toggle('selected', status[key] === 'learning');
+
+    updateStats();
+  }
+
+  function updateStats(){
+    var knowCount = 0, learningCount = 0;
+    order.forEach(function(n){
+      var s = status[statKey(n)];
+      if(s === 'know') knowCount++;
+      if(s === 'learning') learningCount++;
+    });
+    knowChip.textContent = knowCount + ' know it';
+    learningChip.textContent = learningCount + ' learning';
+
+    var seenCount = Object.keys(seenThisPass).length;
+    progressBar.style.width = Math.round((seenCount / order.length) * 100) + '%';
+  }
+
+  function markSeen(){
+    seenThisPass[index] = true;
+    if(Object.keys(seenThisPass).length >= order.length){
+      var knowCount = 0;
+      order.forEach(function(n){ if(status[statKey(n)] === 'know') knowCount++; });
+      doneStat.textContent = knowCount + ' of ' + order.length + ' marked "I know it"';
+      doneBanner.classList.add('show');
+    }
+  }
+
+  function goTo(newIndex){
+    index = (newIndex + order.length) % order.length;
+    renderCard();
+    markSeen();
+  }
+
+  function shuffleDeck(){
+    for(var i = order.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i+1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    index = 0;
+    seenThisPass = {};
+    doneBanner.classList.remove('show');
+    renderCard();
+    markSeen();
+  }
+
+  flipCard.addEventListener('click', function(){
+    flipCard.classList.toggle('flipped');
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', function(){ goTo(index - 1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ goTo(index + 1); });
+  document.getElementById('btnShuffle').addEventListener('click', shuffleDeck);
+  document.getElementById('btnReset').addEventListener('click', function(){
+    status = {};
+    seenThisPass = {};
+    doneBanner.classList.remove('show');
+    index = 0;
+    renderCard();
+    markSeen();
+  });
+
+  btnKnow.addEventListener('click', function(){
+    var n = order[index];
+    status[statKey(n)] = 'know';
+    updateStats();
+    btnKnow.classList.add('selected');
+    btnLearning.classList.remove('selected');
+    setTimeout(function(){ goTo(index + 1); }, 250);
+  });
+
+  btnLearning.addEventListener('click', function(){
+    var n = order[index];
+    status[statKey(n)] = 'learning';
+    updateStats();
+    btnLearning.classList.add('selected');
+    btnKnow.classList.remove('selected');
+    setTimeout(function(){ goTo(index + 1); }, 250);
+  });
+
+  document.getElementById('modeSquares').addEventListener('click', function(){
+    mode = 'squares';
+    document.getElementById('modeSquares').classList.add('active');
+    document.getElementById('modeRoots').classList.remove('active');
+    order = NUMS.slice();
+    index = 0;
+    seenThisPass = {};
+    doneBanner.classList.remove('show');
+    renderCard();
+    markSeen();
+  });
+
+  document.getElementById('modeRoots').addEventListener('click', function(){
+    mode = 'roots';
+    document.getElementById('modeRoots').classList.add('active');
+    document.getElementById('modeSquares').classList.remove('active');
+    order = NUMS.slice();
+    index = 0;
+    seenThisPass = {};
+    doneBanner.classList.remove('show');
+    renderCard();
+    markSeen();
+  });
+
+  renderCard();
+  markSeen();
+</script>
+</body>
+</html>

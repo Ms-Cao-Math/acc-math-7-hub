@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Classroom Routines Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --coral-deep:#A03F22;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .poster{
+    width:1100px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:44px 52px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  /* HEADER */
+  .header{
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:48px;
+    line-height:1.05;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+  .subtitle{
+    font-size:17px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
+
+  /* TRAIL COLUMNS */
+  .trails{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  .trail-card{
+    background:var(--card);
+    border-radius:22px;
+    padding:26px 26px 22px;
+    border:1px solid var(--line);
+  }
+  .trail-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:4px;
+  }
+  .trail-badge{
+    width:46px; height:46px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .trail-badge svg{width:24px; height:24px;}
+  .badge-enter{background:#E3EFE9;}
+  .badge-leave{background:#FBEAE3;}
+  .trail-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:23px;
+    color:var(--ink);
+    margin:0;
+  }
+  .trail-flow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:1.5px;
+    color:var(--sky-deep);
+    text-transform:uppercase;
+    margin:2px 0 18px 58px;
+  }
+  .trail-flow.leave{color:var(--coral-deep);}
+
+  .steps{
+    list-style:none;
+    margin:0; padding:0;
+    position:relative;
+  }
+  .steps::before{
+    content:"";
+    position:absolute;
+    left:15px; top:6px; bottom:6px;
+    width:2px;
+    background-image: linear-gradient(var(--line) 60%, transparent 40%);
+    background-size: 2px 10px;
+    background-repeat: repeat-y;
+  }
+  .step{
+    display:flex;
+    gap:14px;
+    padding:0 0 16px;
+    position:relative;
+  }
+  .step:last-child{padding-bottom:0;}
+  .step-num{
+    flex:none;
+    width:32px; height:32px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:#fff;
+    position:relative;
+    z-index:1;
+  }
+  .enter .step-num{background:var(--sky);}
+  .leave .step-num{background:var(--coral);}
+  .step-text{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    padding-top:5px;
+    line-height:1.35;
+  }
+
+  /* POSITIVE PATH TIPS (replaces do-not list) */
+  .tips-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--sky-deep);
+    margin:18px 0 10px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .tips-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px 14px;
+  }
+  .tip{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    background:#EDF4EF;
+    border-radius:12px;
+    padding:9px 10px;
+    line-height:1.3;
+  }
+  .tip svg{flex:none; width:16px; height:16px; margin-top:1px;}
+
+  .reminder{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .reminder-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--coral-deep);
+    margin:0 0 6px;
+  }
+  .reminder p{
+    margin:0;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+
+  .checklist{margin-top:16px;}
+  .checklist-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .check-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    padding:7px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .check-item:last-child{border-bottom:none;}
+  .check-box{
+    flex:none;
+    width:18px; height:18px;
+    border-radius:6px;
+    border:2px solid var(--coral);
+  }
+
+  /* GOLDEN RULE BANNER */
+  .golden{
+    margin-top:26px;
+    background:var(--ink);
+    border-radius:20px;
+    padding:22px 30px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+  }
+  .golden-icon{
+    flex:none;
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .golden-icon svg{width:28px; height:28px;}
+  .golden-text .k{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 3px;
+  }
+  .golden-text .r{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    color:#fff;
+    margin:0;
+  }
+
+  /* FOOTER TAGLINE */
+  .footer{
+    margin-top:22px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .footer span{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:1px;
+    color:var(--ink);
+  }
+  .footer .dot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--gold-deep);
+  }
+
+  @media (max-width:760px){
+    .trails{grid-template-columns:1fr;}
+    .tips-grid{grid-template-columns:1fr;}
+    .title{font-size:34px;}
+  }
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .poster{border-radius:0; width:100%; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Our classroom trail</p>
+      <h1 class="title">Entering &amp; leaving the classroom</h1>
+      <p class="subtitle">Follow the path, every time, so we're always ready to learn.</p>
+    </div>
+
+    <div class="trails">
+
+      <!-- ENTERING -->
+      <div class="trail-card enter">
+        <div class="trail-head">
+          <div class="trail-badge badge-enter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          </div>
+          <h2 class="trail-title">Entering the classroom</h2>
+        </div>
+        <p class="trail-flow">Enter &rarr; prepare &rarr; begin</p>
+
+        <ol class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-text">Enter calmly and quietly.</div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-text">Go directly to your assigned seat.</div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-text">Place your backpack and personal items in the designated area.</div></li>
+          <li class="step"><div class="step-num">4</div><div class="step-text">Take out the materials you need for class.</div></li>
+          <li class="step"><div class="step-num">5</div><div class="step-text">Check the board or screen for instructions.</div></li>
+          <li class="step"><div class="step-num">6</div><div class="step-text">Begin the warm-up / bell ringer right away.</div></li>
+          <li class="step"><div class="step-num">7</div><div class="step-text">Be ready to learn when class begins.</div></li>
+        </ol>
+
+        <p class="tips-title">Stay on the path</p>
+        <div class="tips-grid">
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Walk calmly and give others space.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Head straight to your own seat.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Save hellos for after the bell ringer.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Ask first before using shared materials.</div>
+        </div>
+      </div>
+
+      <!-- LEAVING -->
+      <div class="trail-card leave">
+        <div class="trail-head">
+          <div class="trail-badge badge-leave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A03F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M14 17l5-5-5-5"/><path d="M19 12H8"/></svg>
+          </div>
+          <h2 class="trail-title">Leaving the classroom</h2>
+        </div>
+        <p class="trail-flow leave">Clean &rarr; check &rarr; wait</p>
+
+        <ol class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-text">Clean your workspace and the area around it.</div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-text">Return all classroom materials and equipment to their spot.</div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-text">Make sure you have all of your personal belongings.</div></li>
+          <li class="step"><div class="step-num">4</div><div class="step-text">Push in your chair.</div></li>
+          <li class="step"><div class="step-num">5</div><div class="step-text">Return to your assigned seat.</div></li>
+          <li class="step"><div class="step-num">6</div><div class="step-text">Wait for the teacher to dismiss you.</div></li>
+        </ol>
+
+        <div class="reminder">
+          <p class="reminder-label">Remember</p>
+          <p>The bell lets us know class is ending &mdash; the teacher is the one who dismisses us.</p>
+        </div>
+
+        <div class="checklist">
+          <p class="checklist-label">Before you go, check:</p>
+          <div class="check-item"><div class="check-box"></div>Is my workspace clean?</div>
+          <div class="check-item"><div class="check-box"></div>Did I return all materials?</div>
+          <div class="check-item"><div class="check-box"></div>Did I push in my chair?</div>
+          <div class="check-item"><div class="check-box"></div>Do I have all my belongings?</div>
+          <div class="check-item"><div class="check-box"></div>Am I waiting to be dismissed?</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="golden">
+      <div class="golden-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.6L22 9.2l-5.4 4.7L18.2 21 12 17.1 5.8 21l1.6-7.1L2 9.2l7.4-.6z"/></svg>
+      </div>
+      <div class="golden-text">
+        <p class="k">The golden rule</p>
+        <p class="r">Leave the classroom ready for the next group.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Enter ready</span><div class="dot"></div><span>Learn responsibly</span><div class="dot"></div><span>Leave it better</span>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

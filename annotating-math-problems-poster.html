@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Annotating Math Problems Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --coral-deep:#A03F22;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .poster{
+    width:1100px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:44px 52px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  .header{text-align:center; margin-bottom:24px;}
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:44px;
+    line-height:1.05;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .subtitle{
+    font-size:16px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0 auto;
+    max-width:600px;
+  }
+
+  /* STAGE BAR */
+  .stage-bar{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+    margin-bottom:26px;
+    position:relative;
+  }
+  .stage-bar::before{
+    content:"";
+    position:absolute;
+    top:23px; left:5%; right:5%; height:2px;
+    background-image: linear-gradient(90deg, var(--line) 60%, transparent 40%);
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    z-index:0;
+  }
+  .stage{position:relative; z-index:1; text-align:center;}
+  .stage-num{
+    width:44px; height:44px;
+    margin:0 auto 7px;
+    border-radius:50%;
+    background:var(--sky);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    border:4px solid var(--paper);
+  }
+  .stage:nth-child(3) .stage-num{background:var(--coral);}
+  .stage:nth-child(4) .stage-num{background:var(--gold-deep);}
+  .stage:nth-child(5) .stage-num{background:var(--sky-deep);}
+  .stage-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--ink);
+  }
+
+  /* LEGEND */
+  .legend-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    color:var(--ink);
+    margin:0 0 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .legend-title svg{width:20px; height:20px; color:var(--sky-deep);}
+  .legend-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+    margin-bottom:26px;
+  }
+  .legend-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .legend-mark{
+    width:38px; height:38px;
+    margin:0 auto 8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:16px;
+  }
+  .mark-circle{border:3px solid var(--sky); border-radius:50%; color:var(--sky-deep);}
+  .mark-box{border:3px solid var(--coral); border-radius:6px; color:var(--coral-deep);}
+  .mark-underline{border-bottom:3px solid var(--gold-deep); color:var(--ink);}
+  .mark-star{color:var(--gold-deep); font-size:22px;}
+  .mark-cross{color:#9BAF9B; text-decoration:line-through; text-decoration-thickness:3px;}
+  .legend-item p{
+    margin:0; font-size:12px; font-weight:700; color:var(--ink-soft); line-height:1.35;
+  }
+
+  /* WORKED EXAMPLE */
+  .example{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:24px 26px;
+    margin-bottom:26px;
+  }
+  .example-head{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+  .example-badge{
+    width:42px; height:42px; border-radius:50%;
+    background:#E3EFE9;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .example-badge svg{width:22px; height:22px;}
+  .example-title{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:18px;
+    color:var(--ink); margin:0;
+  }
+  .example-text{
+    font-size:17px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:2.1;
+    background:#F6FAF4;
+    border-radius:14px;
+    padding:18px 22px;
+  }
+  .ex-num{
+    border:3px solid var(--sky);
+    border-radius:50%;
+    padding:1px 8px;
+  }
+  .ex-key{
+    border:3px solid var(--coral);
+    border-radius:6px;
+    padding:1px 7px;
+  }
+  .ex-q{
+    border-bottom:3px solid var(--gold-deep);
+    padding-bottom:1px;
+  }
+  .ex-extra{
+    color:#9BAF9B;
+    text-decoration:line-through;
+    text-decoration-thickness:3px;
+  }
+  .example-caption{
+    margin:12px 0 0;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .example-caption span{display:flex; align-items:center; gap:6px;}
+  .dot{width:9px; height:9px; border-radius:50%; flex:none;}
+  .dot.blue{background:var(--sky);}
+  .dot.coral{background:var(--coral);}
+  .dot.gold{background:var(--gold-deep);}
+  .dot.gray{background:#9BAF9B;}
+
+  /* KEYWORD BANK */
+  .keywords{
+    margin-bottom:26px;
+  }
+  .kw-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  .kw-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px 18px;
+  }
+  .kw-head{
+    display:flex; align-items:center; gap:9px;
+    margin-bottom:10px;
+  }
+  .kw-icon{
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif; font-weight:800; font-size:15px;
+    color:#fff; flex:none;
+  }
+  .kw-add{background:var(--sky);}
+  .kw-sub{background:var(--coral);}
+  .kw-mul{background:var(--gold-deep);}
+  .kw-div{background:var(--sky-deep);}
+  .kw-op{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:14.5px;
+    color:var(--ink); margin:0;
+  }
+  .kw-card p.words{
+    margin:0; font-size:12.5px; font-weight:600; color:var(--ink-soft); line-height:1.6;
+  }
+
+  /* STEPS */
+  .steps-section{
+    background:var(--ink);
+    border-radius:22px;
+    padding:24px 28px;
+    margin-bottom:26px;
+  }
+  .steps-title{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:17px;
+    color:#fff; margin:0 0 16px; text-align:center;
+  }
+  .steps-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+  }
+  .step-box{
+    background:rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:14px 15px;
+  }
+  .step-box .n{
+    font-family:'Baloo 2', sans-serif; font-weight:800; font-size:13px;
+    color:var(--gold); margin:0 0 4px;
+  }
+  .step-box p{
+    margin:0; font-size:12.5px; font-weight:600; color:#E4EFE9; line-height:1.4;
+  }
+
+  /* GOLDEN */
+  .golden{
+    background:var(--card);
+    border:2px solid var(--gold);
+    border-radius:20px;
+    padding:20px 28px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:20px;
+  }
+  .golden-icon{
+    flex:none; width:48px; height:48px; border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .golden-icon svg{width:26px; height:26px;}
+  .golden-text .k{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-deep);
+    margin:0 0 3px;
+  }
+  .golden-text .r{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:18px;
+    color:var(--ink); margin:0;
+  }
+
+  .footer{text-align:center;}
+  .footer p{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:0.5px;
+  }
+
+  @media (max-width:900px){
+    .legend-grid{grid-template-columns:repeat(3,1fr);}
+    .kw-grid{grid-template-columns:1fr 1fr;}
+    .steps-grid{grid-template-columns:1fr;}
+    .stage-bar{grid-template-columns:repeat(2,1fr); gap:20px;}
+    .title{font-size:32px;}
+    .example-text{font-size:15px;}
+  }
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .poster{border-radius:0; width:100%; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Problem-solving trail</p>
+      <h1 class="title">Annotating math problems</h1>
+      <p class="subtitle">Mark up the problem before you solve it &mdash; your pencil finds the math before your brain has to.</p>
+    </div>
+
+    <div class="stage-bar">
+      <div class="stage"><div class="stage-num">1</div><div class="stage-label">Read it</div></div>
+      <div class="stage"><div class="stage-num">2</div><div class="stage-label">Mark it up</div></div>
+      <div class="stage"><div class="stage-num">3</div><div class="stage-label">Plan</div></div>
+      <div class="stage"><div class="stage-num">4</div><div class="stage-label">Solve</div></div>
+      <div class="stage"><div class="stage-num">5</div><div class="stage-label">Check</div></div>
+    </div>
+
+    <h2 class="legend-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      Your marking toolkit
+    </h2>
+    <div class="legend-grid">
+      <div class="legend-item"><div class="legend-mark mark-circle">7</div><p>Circle the numbers</p></div>
+      <div class="legend-item"><div class="legend-mark mark-box">each</div><p>Box the key words</p></div>
+      <div class="legend-item"><div class="legend-mark mark-underline">?</div><p>Underline the question</p></div>
+      <div class="legend-item"><div class="legend-mark mark-star">&#9733;</div><p>Star what matters most</p></div>
+      <div class="legend-item"><div class="legend-mark mark-cross">extra</div><p>Cross out extra info</p></div>
+    </div>
+
+    <div class="example">
+      <div class="example-head">
+        <div class="example-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        </div>
+        <h3 class="example-title">See it in action</h3>
+      </div>
+      <p class="example-text">
+        A store is having a sale where all jackets are <span class="ex-key">marked down by</span> <span class="ex-num">25%</span>. Jaylen wants to buy a jacket that originally costs <span class="ex-num">$84</span>. <span class="ex-extra">The store opens at 9 a.m.</span> <span class="ex-q">How much money will Jaylen save on the jacket?</span>
+      </p>
+      <div class="example-caption">
+        <span><div class="dot blue"></div>Circled: the numbers we'll use</span>
+        <span><div class="dot coral"></div>Boxed: the phrase that hints at the operation</span>
+        <span><div class="dot gold"></div>Underlined: the actual question</span>
+        <span><div class="dot gray"></div>Crossed out: interesting, but not needed to solve</span>
+      </div>
+    </div>
+
+    <div class="keywords">
+      <h2 class="legend-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Keyword bank: what the words are telling you
+      </h2>
+      <div class="kw-grid">
+        <div class="kw-card">
+          <div class="kw-head"><div class="kw-icon kw-add">+</div><p class="kw-op">Addition</p></div>
+          <p class="words">total, sum, altogether, in all, combined, increased by</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-head"><div class="kw-icon kw-sub">&minus;</div><p class="kw-op">Subtraction</p></div>
+          <p class="words">difference, left, remain, fewer, how many more, decreased by</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-head"><div class="kw-icon kw-mul">&times;</div><p class="kw-op">Multiplication</p></div>
+          <p class="words">each, per, times, product, groups of, twice</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-head"><div class="kw-icon kw-div">&divide;</div><p class="kw-op">Division</p></div>
+          <p class="words">split, share, equally, per, quotient, out of</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-section">
+      <p class="steps-title">Five moves, every problem</p>
+      <div class="steps-grid">
+        <div class="step-box"><p class="n">1 &middot; Read it twice</p><p>Once for the story, once for the math. Don't mark anything the first time through.</p></div>
+        <div class="step-box"><p class="n">2 &middot; Underline the question</p><p>Find the sentence that ends in a question mark &mdash; that's what you're solving for.</p></div>
+        <div class="step-box"><p class="n">3 &middot; Circle the numbers</p><p>Find every number you'll actually need, and circle it as you go.</p></div>
+        <div class="step-box"><p class="n">4 &middot; Box the key words</p><p>Look for words from the keyword bank to figure out the operation.</p></div>
+        <div class="step-box"><p class="n">5 &middot; Cross out the extra</p><p>Not every sentence is needed to solve the problem &mdash; mark what you can skip.</p></div>
+        <div class="step-box"><p class="n">6 &middot; Solve, then check</p><p>Answer the underlined question, and ask if your answer makes sense.</p></div>
+      </div>
+    </div>
+
+    <div class="golden">
+      <div class="golden-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.6L22 9.2l-5.4 4.7L18.2 21 12 17.1 5.8 21l1.6-7.1L2 9.2l7.4-.6z"/></svg>
+      </div>
+      <div class="golden-text">
+        <p class="k">The golden rule</p>
+        <p class="r">If your pencil didn't touch the problem, you're not done reading it.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Read it &bull; mark it &bull; solve it &bull; trust it</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

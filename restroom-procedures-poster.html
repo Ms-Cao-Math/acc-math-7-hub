@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restroom Procedures Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --coral-deep:#A03F22;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .poster{
+    width:1100px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:44px 52px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  .header{text-align:center; margin-bottom:26px;}
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:44px;
+    line-height:1.05;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .subtitle{
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0 auto;
+    max-width:640px;
+  }
+
+  .stage-bar{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:28px;
+    position:relative;
+  }
+  .stage-bar::before{
+    content:"";
+    position:absolute;
+    top:23px; left:6%; right:6%; height:2px;
+    background-image: linear-gradient(90deg, var(--line) 60%, transparent 40%);
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    z-index:0;
+  }
+  .stage{position:relative; z-index:1; text-align:center;}
+  .stage-num{
+    width:46px; height:46px;
+    margin:0 auto 8px;
+    border-radius:50%;
+    background:var(--sky);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    border:4px solid var(--paper);
+  }
+  .stage:nth-child(3) .stage-num{background:var(--coral);}
+  .stage:nth-child(4) .stage-num{background:var(--gold-deep);}
+  .stage-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink);
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    padding:24px 24px 20px;
+    border:1px solid var(--line);
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:16px;
+  }
+  .card-badge{
+    width:42px; height:42px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .card-badge svg{width:22px; height:22px;}
+  .badge-good{background:#E3EFE9;}
+  .badge-care{background:#FBEAE3;}
+  .card-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--ink);
+    margin:0;
+  }
+  .card-flow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:-10px 0 16px 54px;
+  }
+
+  .steps{list-style:none; margin:0; padding:0; position:relative;}
+  .steps::before{
+    content:"";
+    position:absolute;
+    left:14px; top:6px; bottom:6px;
+    width:2px;
+    background-image: linear-gradient(var(--line) 60%, transparent 40%);
+    background-size: 2px 10px;
+    background-repeat: repeat-y;
+  }
+  .step{display:flex; gap:13px; padding:0 0 14px; position:relative;}
+  .step:last-child{padding-bottom:0;}
+  .step-num{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:var(--sky); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:13.5px;
+    position:relative; z-index:1;
+  }
+  .step-text{font-size:13.5px; font-weight:600; color:var(--ink-soft); padding-top:5px; line-height:1.35;}
+
+  .tips-grid{display:flex; flex-direction:column; gap:9px;}
+  .tip{
+    display:flex; align-items:flex-start; gap:9px;
+    font-size:13.5px; font-weight:600;
+    color:var(--ink-soft);
+    background:#EDF4EF;
+    border-radius:12px;
+    padding:10px 12px;
+    line-height:1.35;
+  }
+  .tip svg{flex:none; width:16px; height:16px; margin-top:1px;}
+
+  /* NOTE / INFO BOXES */
+  .note-row{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .note{
+    background:#FBF3E6;
+    border:1px solid #EFDCB2;
+    border-radius:20px;
+    padding:20px 24px;
+  }
+  .note-head{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+  .note-badge{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .note-badge svg{width:20px; height:20px;}
+  .note-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    color:var(--ink);
+    margin:0;
+  }
+  .note ul{margin:0 0 0 52px; padding:0; list-style:none;}
+  .note li{
+    font-size:13.5px; font-weight:600; color:var(--ink-soft);
+    line-height:1.4; padding:4px 0;
+    position:relative; padding-left:16px;
+  }
+  .note li::before{
+    content:"";
+    position:absolute; left:0; top:11px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold-deep);
+  }
+
+  .stat-card{
+    background:var(--ink);
+    border-radius:20px;
+    padding:22px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+  }
+  .stat-num{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:46px;
+    color:var(--gold);
+    line-height:1;
+    margin:0 0 6px;
+  }
+  .stat-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:#fff;
+    margin:0 0 8px;
+  }
+  .stat-note{
+    font-size:12.5px;
+    font-weight:600;
+    color:#B9CFC6;
+    line-height:1.4;
+    margin:0;
+  }
+
+  /* CONSISTENCY / CARE BOXES */
+  .care-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-bottom:26px;
+  }
+  .care-card{
+    border-radius:20px;
+    padding:20px 24px;
+    border:1px solid var(--line);
+    background:var(--card);
+  }
+  .care-head{display:flex; align-items:center; gap:12px; margin-bottom:8px;}
+  .care-badge{
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .care-badge svg{width:20px; height:20px;}
+  .care-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0;
+  }
+  .care-card p{
+    margin:0 0 0 52px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+
+  .golden{
+    margin-top:4px;
+    background:var(--ink);
+    border-radius:20px;
+    padding:22px 30px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+  }
+  .golden-icon{
+    flex:none;
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .golden-icon svg{width:28px; height:28px;}
+  .golden-text .k{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 3px;
+  }
+  .golden-text .r{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:#fff;
+    margin:0;
+  }
+
+  .footer{
+    margin-top:22px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .footer span{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    letter-spacing:0.5px;
+    color:var(--ink);
+  }
+  .footer .dot{
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--gold-deep);
+  }
+
+  @media (max-width:820px){
+    .cards, .note-row, .care-row{grid-template-columns:1fr;}
+    .stage-bar{grid-template-columns:repeat(2,1fr); gap:20px;}
+    .title{font-size:32px;}
+  }
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .poster{border-radius:0; width:100%; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Restroom trail</p>
+      <h1 class="title">Restroom procedures</h1>
+      <p class="subtitle">A quick, quiet routine so everyone gets what they need with as little interruption to learning as possible.</p>
+    </div>
+
+    <div class="stage-bar">
+      <div class="stage"><div class="stage-num">1</div><div class="stage-label">Signal &amp; wait</div></div>
+      <div class="stage"><div class="stage-num">2</div><div class="stage-label">Get the pass</div></div>
+      <div class="stage"><div class="stage-num">3</div><div class="stage-label">Go &amp; return</div></div>
+      <div class="stage"><div class="stage-num">4</div><div class="stage-label">Back to work</div></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-badge badge-good">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L9 17l-5-5"/><path d="M22 10l-7.5 7.5"/></svg>
+          </div>
+          <h3 class="card-title">Requesting the restroom</h3>
+        </div>
+        <p class="card-flow">Be prepared &rarr; signal &rarr; wait &rarr; go</p>
+        <ol class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-text">Have your agenda ready before you request the restroom.</div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-text">Silently raise crossed index and middle fingers to signal.</div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-text">Wait quietly, without calling out, while instruction continues.</div></li>
+          <li class="step"><div class="step-num">4</div><div class="step-text">Wait for the teacher to approve or deny the request.</div></li>
+          <li class="step"><div class="step-num">5</div><div class="step-text">Once approved, sign out and take the pass.</div></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-badge badge-care">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A03F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3 class="card-title">While you're out</h3>
+        </div>
+        <p class="card-flow">Go &rarr; use &rarr; return &rarr; work</p>
+        <div class="tips-grid">
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Go straight there and take care of things promptly.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Head straight back to class when you're done.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Save catching up with friends for another time.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Walk past other classrooms without stopping in.</div>
+          <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Return to your seat quietly and jump back into work.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <div class="note">
+        <div class="note-head">
+          <div class="note-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3 class="note-title">Good to know</h3>
+        </div>
+        <ul>
+          <li>Signaling starts the request &mdash; it doesn't guarantee approval.</li>
+          <li>Requests are easiest to approve when you're actively participating.</li>
+          <li>Bring your agenda &mdash; a pass needs one to be issued.</li>
+        </ul>
+      </div>
+      <div class="stat-card">
+        <p class="stat-num">5</p>
+        <p class="stat-label">Passes available per class period</p>
+        <p class="stat-note">The teacher keeps track. Once the five are used, later requests are saved for emergencies or documented needs.</p>
+      </div>
+    </div>
+
+    <div class="care-row">
+      <div class="care-card">
+        <div class="care-head">
+          <div class="care-badge badge-care">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A03F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3 class="care-title">Keeping trips quick</h3>
+        </div>
+        <p>The expectation is back within about 4 minutes. If trips start running longer or a pattern develops, the teacher will check in first &mdash; and if it continues, may follow up with a call home or after-school time to reset the routine.</p>
+      </div>
+      <div class="care-card">
+        <div class="care-head">
+          <div class="care-badge badge-good">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </div>
+          <h3 class="care-title">Emergencies &amp; accommodations</h3>
+        </div>
+        <p>Real emergencies and documented medical or school accommodations are always handled with care. Just let the teacher know what's going on.</p>
+      </div>
+    </div>
+
+    <div class="golden">
+      <div class="golden-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.6L22 9.2l-5.4 4.7L18.2 21 12 17.1 5.8 21l1.6-7.1L2 9.2l7.4-.6z"/></svg>
+      </div>
+      <div class="golden-text">
+        <p class="k">The golden rule</p>
+        <p class="r">Restroom privileges come with responsibility.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Be prepared</span><div class="dot"></div><span>Use the signal</span><div class="dot"></div><span>Wait for permission</span><div class="dot"></div><span>Go directly</span><div class="dot"></div><span>Return quietly</span><div class="dot"></div><span>Get back to work</span>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

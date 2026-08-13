@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notebook &amp; Folder Setup Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --coral-deep:#A03F22;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .poster{
+    width:1100px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:44px 52px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  .header{text-align:center; margin-bottom:24px;}
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:42px;
+    line-height:1.05;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .subtitle{
+    font-size:16px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0 auto;
+    max-width:600px;
+  }
+
+  /* STAGE BAR */
+  .stage-bar{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+    margin-bottom:28px;
+    position:relative;
+  }
+  .stage-bar::before{
+    content:"";
+    position:absolute;
+    top:23px; left:5%; right:5%; height:2px;
+    background-image: linear-gradient(90deg, var(--line) 60%, transparent 40%);
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    z-index:0;
+  }
+  .stage{position:relative; z-index:1; text-align:center;}
+  .stage-num{
+    width:44px; height:44px;
+    margin:0 auto 7px;
+    border-radius:50%;
+    background:var(--sky);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    border:4px solid var(--paper);
+  }
+  .stage:nth-child(3) .stage-num{background:var(--coral);}
+  .stage:nth-child(4) .stage-num{background:var(--gold-deep);}
+  .stage:nth-child(5) .stage-num{background:var(--sky-deep);}
+  .stage-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--ink);
+  }
+
+  /* COVER ROW */
+  .cover-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .cover-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px 24px;
+  }
+  .cover-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .cover-badge{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .cover-badge svg{width:22px; height:22px;}
+  .badge-book{background:#E3EFE9;}
+  .badge-folder{background:#FBEAE3;}
+  .cover-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:18.5px;
+    color:var(--ink);
+    margin:0;
+  }
+  .mock-cover{
+    background:#F6FAF4;
+    border:2px dashed var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:14px;
+  }
+  .mock-line{
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink-soft);
+    border-bottom:1.5px solid var(--line);
+    padding:5px 0;
+  }
+  .mock-line:last-child{border-bottom:none;}
+  .cover-card .tips{list-style:none; margin:0; padding:0;}
+  .cover-card .tips li{
+    display:flex; gap:9px;
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+    padding:5px 0; line-height:1.4;
+  }
+  .cover-card .tips li svg{flex:none; width:16px; height:16px; margin-top:1px; color:var(--sky-deep);}
+
+  /* NOTEBOOK STEPS SECTION */
+  .section-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:24px 26px;
+    margin-bottom:22px;
+  }
+  .section-head{display:flex; align-items:center; gap:12px; margin-bottom:4px;}
+  .section-badge{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+    background:#E3EFE9;
+  }
+  .section-badge svg{width:22px; height:22px;}
+  .section-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--ink);
+    margin:0;
+  }
+  .section-flow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:2px 0 16px 54px;
+  }
+  .steps{list-style:none; margin:0; padding:0; position:relative;}
+  .steps::before{
+    content:"";
+    position:absolute;
+    left:14px; top:6px; bottom:6px;
+    width:2px;
+    background-image: linear-gradient(var(--line) 60%, transparent 40%);
+    background-size: 2px 10px;
+    background-repeat: repeat-y;
+  }
+  .step{display:flex; gap:13px; padding:0 0 14px; position:relative;}
+  .step:last-child{padding-bottom:0;}
+  .step-num{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:var(--sky); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:13.5px;
+    position:relative; z-index:1;
+  }
+  .step-text{font-size:13.5px; font-weight:600; color:var(--ink-soft); padding-top:5px; line-height:1.35;}
+
+  /* DIRECTORY PREVIEW */
+  .directory-preview{
+    background:#F6FAF4;
+    border-radius:14px;
+    padding:14px 18px;
+    margin-top:16px;
+  }
+  .directory-preview p.label{
+    margin:0 0 8px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--sky-deep);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .dir-row{
+    display:flex;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    padding:5px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .dir-row:last-child{border-bottom:none;}
+  .dir-row .pg{width:70px; flex:none; font-weight:700; color:var(--ink);}
+
+  /* MATERIALS FLOW */
+  .flow-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .flow-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px 24px;
+  }
+  .flow-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .flow-badge{
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .flow-badge svg{width:20px; height:20px;}
+  .flow-title{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:17px;
+    color:var(--ink); margin:0;
+  }
+  .flow-diagram{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#F6FAF4;
+    border-radius:14px;
+    padding:14px 12px;
+    margin-bottom:14px;
+  }
+  .fd-seat{
+    width:34px; height:34px;
+    border-radius:8px;
+    background:var(--sky);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:12px;
+    flex:none;
+  }
+  .fd-seat.last{background:var(--coral);}
+  .fd-arrow{color:var(--gold-deep); font-weight:700; flex:1; text-align:center;}
+  .flow-card .tips{list-style:none; margin:0; padding:0;}
+  .flow-card .tips li{
+    display:flex; gap:9px;
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+    padding:5px 0; line-height:1.4;
+  }
+  .flow-card .tips li svg{flex:none; width:16px; height:16px; margin-top:1px; color:var(--sky-deep);}
+
+  /* CAUTION NOTE */
+  .caution{
+    display:flex; align-items:flex-start; gap:9px;
+    background:#FBF3E6;
+    border:1px solid #EFDCB2;
+    border-radius:12px;
+    padding:10px 12px;
+    margin-top:12px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--gold-deep);
+  }
+  .caution svg{flex:none; width:16px; height:16px; margin-top:1px;}
+
+  /* STORAGE */
+  .storage{
+    background:var(--ink);
+    border-radius:20px;
+    padding:20px 26px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:20px;
+  }
+  .storage-icon{
+    flex:none; width:48px; height:48px; border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .storage-icon svg{width:26px; height:26px;}
+  .storage-text .k{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--gold);
+    margin:0 0 3px;
+  }
+  .storage-text p{
+    margin:0; color:#E4EFE9; font-weight:600; font-size:13.5px; line-height:1.4;
+  }
+  .storage-text b{color:#fff;}
+
+  .footer{text-align:center;}
+  .footer p{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:0.5px;
+  }
+
+  @media (max-width:900px){
+    .cover-row, .flow-row{grid-template-columns:1fr;}
+    .stage-bar{grid-template-columns:repeat(2,1fr); gap:20px;}
+    .title{font-size:30px;}
+  }
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .poster{border-radius:0; width:100%; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Getting organized trail</p>
+      <h1 class="title">Setting up your notebook &amp; folder</h1>
+      <p class="subtitle">Your notebook and folder come to class every day. A little setup now keeps everything easy to find later.</p>
+    </div>
+
+    <div class="stage-bar">
+      <div class="stage"><div class="stage-num">1</div><div class="stage-label">Label the cover</div></div>
+      <div class="stage"><div class="stage-num">2</div><div class="stage-label">Save the directory</div></div>
+      <div class="stage"><div class="stage-num">3</div><div class="stage-label">Glue &amp; log notes</div></div>
+      <div class="stage"><div class="stage-num">4</div><div class="stage-label">Pass materials</div></div>
+      <div class="stage"><div class="stage-num">5</div><div class="stage-label">Store it</div></div>
+    </div>
+
+    <div class="cover-row">
+      <div class="cover-card">
+        <div class="cover-head">
+          <div class="cover-badge badge-book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3 class="cover-title">Notebook cover</h3>
+        </div>
+        <div class="mock-cover">
+          <div class="mock-line">First &amp; Last Name</div>
+          <div class="mock-line">Class Period</div>
+          <div class="mock-line">Seating Number</div>
+        </div>
+        <ul class="tips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Write your first and last name on the cover.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Add your class period.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Add your seating number.</li>
+        </ul>
+      </div>
+
+      <div class="cover-card">
+        <div class="cover-head">
+          <div class="cover-badge badge-folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A03F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="cover-title">Folder cover</h3>
+        </div>
+        <div class="mock-cover">
+          <div class="mock-line">First &amp; Last Name</div>
+          <div class="mock-line">Class Period</div>
+          <div class="mock-line">Seating Number</div>
+        </div>
+        <ul class="tips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Label it the same way as your notebook.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Keep your reference chart inside.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Keep every packet you're given inside.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h3 class="section-title">Keeping your notes in order</h3>
+      </div>
+      <p class="section-flow">Glue &rarr; label &rarr; log it in the directory</p>
+      <ol class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-text">Leave the first two pages of your notebook blank &mdash; that's your directory.</div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-text">When notes or an exemplar are passed out, glue them into your notebook on the next open page.</div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-text">Label that page with its page number.</div></li>
+        <li class="step"><div class="step-num">4</div><div class="step-text">Turn back to your directory pages.</div></li>
+        <li class="step"><div class="step-num">5</div><div class="step-text">Add a new line: the page number and the title of the notes.</div></li>
+      </ol>
+      <div class="directory-preview">
+        <p class="label">What your directory ends up looking like</p>
+        <div class="dir-row"><span class="pg">Page 1</span><span>Rational Numbers</span></div>
+        <div class="dir-row"><span class="pg">Page 2</span><span>Real Numbers</span></div>
+        <div class="dir-row"><span class="pg">Page 3</span><span>Estimating Square Roots</span></div>
+      </div>
+      <div class="caution">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Gluing should take about 1 minute &mdash; work quickly so we can get back to learning.
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="flow-head">
+          <div class="flow-badge badge-book"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4z"/></svg></div>
+          <h3 class="flow-title">When we pass out materials</h3>
+        </div>
+        <div class="flow-diagram">
+          <div class="fd-seat">1</div>
+          <div class="fd-arrow">&rarr;</div>
+          <div class="fd-seat">2</div>
+          <div class="fd-arrow">&rarr;</div>
+          <div class="fd-seat">3</div>
+          <div class="fd-arrow">&rarr;</div>
+          <div class="fd-seat last">4</div>
+        </div>
+        <ul class="tips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>The front-row student takes one copy.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Pass the rest straight back down your column.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Keep passing until the last student in the column has theirs.</li>
+        </ul>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-head">
+          <div class="flow-badge badge-folder"><svg viewBox="0 0 24 24" fill="none" stroke="#A03F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4z"/></svg></div>
+          <h3 class="flow-title">When we collect materials</h3>
+        </div>
+        <div class="flow-diagram">
+          <div class="fd-seat last">4</div>
+          <div class="fd-arrow">&rarr;</div>
+          <div class="fd-seat">3</div>
+          <div class="fd-arrow">&rarr;</div>
+          <div class="fd-seat">2</div>
+          <div class="fd-arrow">&rarr;</div>
+          <div class="fd-seat">1</div>
+        </div>
+        <ul class="tips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Put your notebook inside your folder, along with your packet.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Pass your folder forward to the front of your column.</li>
+        </ul>
+        <div class="caution">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.5 17a1.5 1.5 0 0 0 1.3 2.3h16.4a1.5 1.5 0 0 0 1.3-2.3L13.7 3.9a1.5 1.5 0 0 0-2.6 0z"/></svg>
+          Hold your folder closed while it's being passed &mdash; nothing should slip out.
+        </div>
+      </div>
+    </div>
+
+    <div class="storage">
+      <div class="storage-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="storage-text">
+        <p class="k">Where it lives</p>
+        <p>Each class period keeps its folders on the shelf in the back of the room, sorted <b>by class period</b>. Need to take yours home? You don't need to ask &mdash; just make sure it's back with you every class.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Labeled &bull; logged &bull; in order &bull; ready for next time</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

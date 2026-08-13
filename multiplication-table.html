@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multiplication Table 1&ndash;16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .poster{
+    width:1000px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:40px 44px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  .header{text-align:center; margin-bottom:16px;}
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:34px;
+    line-height:1.1;
+    color:var(--ink);
+    margin:0 0 8px;
+  }
+  .subtitle{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .legend-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:22px;
+    margin:18px 0 20px;
+    flex-wrap:wrap;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+  .swatch{
+    width:18px; height:18px;
+    border-radius:5px;
+    flex:none;
+  }
+  .sw-square{background:var(--gold); border:1px solid var(--gold-deep);}
+  .sw-header{background:var(--sky); border:1px solid var(--sky-deep);}
+  .sw-plain{background:var(--card); border:1px solid var(--line);}
+
+  .table-wrap{
+    overflow-x:auto;
+    border-radius:16px;
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    background:var(--card);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  th, td{
+    text-align:center;
+    font-weight:700;
+    font-size:12px;
+    padding:0;
+    height:34px;
+    width:34px;
+    border:1px solid var(--line);
+    font-family:'Nunito Sans', sans-serif;
+    color:var(--ink-soft);
+  }
+  th{
+    background:var(--sky);
+    color:#fff;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+  }
+  th.corner{
+    background:var(--ink);
+  }
+  td.square{
+    background:var(--gold);
+    color:var(--ink);
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:13px;
+    border-color:var(--gold-deep);
+  }
+
+  .footer{
+    margin-top:20px;
+    text-align:center;
+  }
+  .footer p{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:var(--ink);
+    margin:0;
+  }
+
+  @media (max-width:900px){
+    .title{font-size:26px;}
+    th, td{font-size:10px; height:28px; width:28px;}
+  }
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .poster{border-radius:0; width:100%; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Reference chart</p>
+      <h1 class="title">Multiplication table, 1&ndash;16</h1>
+      <p class="subtitle">The gold diagonal is every perfect square from 1&sup2; to 16&sup2;.</p>
+    </div>
+
+    <div class="legend-row">
+      <div class="legend-item"><div class="swatch sw-header"></div>Row &amp; column labels</div>
+      <div class="legend-item"><div class="swatch sw-square"></div>Perfect square (n &times; n)</div>
+      <div class="legend-item"><div class="swatch sw-plain"></div>Other products</div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="multTable"></table>
+    </div>
+
+    <div class="footer">
+      <p>16 perfect squares, one for every row and column.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  var N = 16;
+  var table = document.getElementById('multTable');
+  var thead = document.createElement('thead');
+  var headRow = document.createElement('tr');
+  var corner = document.createElement('th');
+  corner.className = 'corner';
+  corner.textContent = '\u00D7';
+  headRow.appendChild(corner);
+  for(var c = 1; c <= N; c++){
+    var th = document.createElement('th');
+    th.textContent = c;
+    headRow.appendChild(th);
+  }
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  var tbody = document.createElement('tbody');
+  for(var r = 1; r <= N; r++){
+    var row = document.createElement('tr');
+    var rowHead = document.createElement('th');
+    rowHead.textContent = r;
+    row.appendChild(rowHead);
+    for(var c2 = 1; c2 <= N; c2++){
+      var td = document.createElement('td');
+      td.textContent = r * c2;
+      if(r === c2){ td.className = 'square'; }
+      row.appendChild(td);
+    }
+    tbody.appendChild(row);
+  }
+  table.appendChild(tbody);
+</script>
+</body>
+</html>

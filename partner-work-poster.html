@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Partner Work Procedures Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F6EF;
+    --card:#FFFFFF;
+    --ink:#1F4B3F;
+    --ink-soft:#3C6455;
+    --gold:#E8A93B;
+    --gold-deep:#B87A17;
+    --coral:#E1633D;
+    --coral-deep:#A03F22;
+    --sky:#4F86A6;
+    --sky-deep:#2E5C76;
+    --line:#D8E3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCE6D8;
+    font-family:'Nunito Sans', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:32px 12px;
+  }
+  .poster{
+    width:1100px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:44px 52px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, #C9D9C3 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .inner{position:relative; z-index:1;}
+
+  .header{text-align:center; margin-bottom:22px;}
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:0 0 6px;
+  }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:44px;
+    line-height:1.05;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .subtitle{
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin:0 auto;
+    max-width:640px;
+  }
+
+  /* PARTNER BADGE ROW */
+  .partners{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    background:var(--ink);
+    border-radius:20px;
+    padding:18px 26px;
+    margin-bottom:26px;
+  }
+  .p-badge{
+    flex:none;
+    width:44px; height:44px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:17px;
+  }
+  .p-badge.a{background:var(--sky); color:#fff;}
+  .p-badge.b{background:var(--coral); color:#fff;}
+  .partners p{
+    margin:0;
+    color:#fff;
+    font-weight:600;
+    font-size:14px;
+    line-height:1.4;
+  }
+  .partners p b{
+    font-family:'Baloo 2', sans-serif;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .plus{color:#B9CFC6; font-family:'Baloo 2', sans-serif; font-weight:700; font-size:15px;}
+
+  /* STAGE BAR */
+  .stage-bar{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:28px;
+    position:relative;
+  }
+  .stage-bar::before{
+    content:"";
+    position:absolute;
+    top:23px; left:6%; right:6%; height:2px;
+    background-image: linear-gradient(90deg, var(--line) 60%, transparent 40%);
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    z-index:0;
+  }
+  .stage{position:relative; z-index:1; text-align:center;}
+  .stage-num{
+    width:46px; height:46px;
+    margin:0 auto 8px;
+    border-radius:50%;
+    background:var(--sky);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    border:4px solid var(--paper);
+  }
+  .stage:nth-child(3) .stage-num{background:var(--coral);}
+  .stage:nth-child(4) .stage-num{background:var(--gold-deep);}
+  .stage-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:var(--ink);
+  }
+
+  /* CARDS */
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    padding:24px 24px 20px;
+    border:1px solid var(--line);
+  }
+  .card-head{display:flex; align-items:center; gap:12px; margin-bottom:4px;}
+  .card-badge{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .card-badge svg{width:22px; height:22px;}
+  .badge-good{background:#E3EFE9;}
+  .badge-care{background:#FBEAE3;}
+  .card-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--ink);
+    margin:0;
+  }
+  .card-flow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:2px 0 16px 54px;
+  }
+
+  .who-steps{list-style:none; margin:0 0 14px; padding:0;}
+  .who-row{display:flex; gap:12px; margin-bottom:10px;}
+  .who-tag{
+    flex:none;
+    width:64px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    color:#fff;
+    border-radius:8px;
+    padding:5px 0;
+    text-align:center;
+    height:fit-content;
+  }
+  .who-tag.a{background:var(--sky);}
+  .who-tag.b{background:var(--coral);}
+  .who-list{list-style:none; margin:0; padding:0; flex:1;}
+  .who-list li{
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+    line-height:1.4; padding:2px 0;
+  }
+  .switch-note{
+    display:flex; align-items:center; gap:9px;
+    font-size:13px; font-weight:700;
+    color:var(--gold-deep);
+    background:#FBF3E6;
+    border-radius:12px;
+    padding:10px 12px;
+    margin-top:4px;
+  }
+  .switch-note svg{flex:none; width:17px; height:17px;}
+
+  .steps{list-style:none; margin:0; padding:0; position:relative;}
+  .steps::before{
+    content:"";
+    position:absolute;
+    left:14px; top:6px; bottom:6px;
+    width:2px;
+    background-image: linear-gradient(var(--line) 60%, transparent 40%);
+    background-size: 2px 10px;
+    background-repeat: repeat-y;
+  }
+  .step{display:flex; gap:13px; padding:0 0 13px; position:relative;}
+  .step:last-child{padding-bottom:0;}
+  .step-num{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:var(--coral); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:13.5px;
+    position:relative; z-index:1;
+  }
+  .step-text{font-size:13.5px; font-weight:600; color:var(--ink-soft); padding-top:5px; line-height:1.35;}
+
+  /* WRITING BANNER */
+  .writing{
+    background:var(--ink);
+    border-radius:20px;
+    padding:20px 26px;
+    margin-bottom:22px;
+  }
+  .writing-top{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .writing-icon{
+    flex:none; width:44px; height:44px; border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .writing-icon svg{width:24px; height:24px;}
+  .writing-top p{
+    margin:0; color:#fff; font-weight:700; font-size:16px;
+    font-family:'Baloo 2', sans-serif;
+  }
+  .writing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .w-tip{
+    background:rgba(255,255,255,0.08);
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:13px;
+    font-weight:600;
+    color:#E4EFE9;
+    line-height:1.35;
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .w-tip svg{flex:none; width:16px; height:16px; margin-top:1px; color:var(--gold);}
+  .share-line{
+    margin:14px 0 0;
+    text-align:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--gold);
+  }
+
+  /* WHITEBOARD SECTION */
+  .board-section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:24px 26px;
+    margin-bottom:22px;
+  }
+  .board-head{display:flex; align-items:center; gap:12px; margin-bottom:4px;}
+  .board-flow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin:2px 0 18px 54px;
+  }
+  .board-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:24px;
+  }
+  .board-steps{list-style:none; margin:0; padding:0;}
+  .board-steps li{
+    display:flex; gap:12px;
+    font-size:13.5px; font-weight:600; color:var(--ink-soft);
+    padding:6px 0; line-height:1.35;
+  }
+  .board-steps .n{
+    flex:none; width:24px; height:24px; border-radius:50%;
+    background:#E3EFE9; color:var(--sky-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:12px;
+  }
+  .boards-up{
+    margin-top:10px;
+    background:var(--gold);
+    color:var(--ink);
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    text-align:center;
+    border-radius:12px;
+    padding:10px;
+  }
+  .compare{
+    background:#F6FAF4;
+    border-radius:16px;
+    padding:16px 18px;
+  }
+  .compare-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .compare-row{
+    display:flex; align-items:center; gap:10px;
+    font-size:13.5px; font-weight:700;
+    padding:7px 0;
+  }
+  .compare-row.no{color:#A03F22;}
+  .compare-row.yes{color:#2E5C76;}
+  .compare-row svg{flex:none; width:16px; height:16px;}
+  .compare-note{
+    font-size:12px; font-weight:600; color:var(--ink-soft);
+    margin:8px 0 0; line-height:1.4;
+  }
+
+  /* PHRASES */
+  .phrases-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    color:var(--ink);
+    margin:0 0 12px;
+    text-align:center;
+  }
+  .phrase-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:26px;
+  }
+  .phrase{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:9px 16px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  /* GOLDEN */
+  .golden{
+    background:var(--ink);
+    border-radius:20px;
+    padding:24px 30px;
+    margin-bottom:20px;
+  }
+  .golden-top{display:flex; align-items:center; gap:18px; margin-bottom:16px;}
+  .golden-icon{
+    flex:none; width:52px; height:52px; border-radius:50%;
+    background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .golden-icon svg{width:28px; height:28px;}
+  .golden-text .k{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--gold);
+    margin:0 0 3px;
+  }
+  .golden-text .r{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:20px;
+    color:#fff; margin:0;
+  }
+  .golden-checks{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+  }
+  .g-item{
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    border-radius:12px;
+    padding:10px 6px;
+  }
+  .g-item svg{width:20px; height:20px; color:var(--gold); margin-bottom:4px;}
+  .g-item p{
+    margin:0; font-size:11.5px; font-weight:700;
+    color:#fff; font-family:'Baloo 2', sans-serif;
+  }
+
+  .footer{text-align:center;}
+  .footer p{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:17px;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:0.5px;
+  }
+
+  @media (max-width:820px){
+    .cards, .board-grid{grid-template-columns:1fr;}
+    .stage-bar{grid-template-columns:repeat(2,1fr); gap:20px;}
+    .writing-grid{grid-template-columns:1fr;}
+    .golden-checks{grid-template-columns:repeat(2,1fr);}
+    .title{font-size:32px;}
+  }
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .poster{border-radius:0; width:100%; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="inner">
+
+    <div class="header">
+      <p class="eyebrow">Partner work trail</p>
+      <h1 class="title">Partner work procedures</h1>
+      <p class="subtitle">Everyone thinks. Everyone talks. Everyone works. Partner work means both students actively take part.</p>
+    </div>
+
+    <div class="partners">
+      <div class="p-badge a">A</div>
+      <p><b>Partner A</b> and <b>Partner B</b> &mdash; both responsible for reading, discussing, explaining, and writing.</p>
+      <div class="p-badge b">B</div>
+    </div>
+
+    <div class="stage-bar">
+      <div class="stage"><div class="stage-num">1</div><div class="stage-label">Read together</div></div>
+      <div class="stage"><div class="stage-num">2</div><div class="stage-label">Discuss it out</div></div>
+      <div class="stage"><div class="stage-num">3</div><div class="stage-label">Both write</div></div>
+      <div class="stage"><div class="stage-num">4</div><div class="stage-label">Show &amp; justify</div></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-badge badge-good">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3 class="card-title">When reading</h3>
+        </div>
+        <p class="card-flow">Read &rarr; listen &rarr; discuss</p>
+
+        <div class="who-row">
+          <div class="who-tag a">Partner A</div>
+          <ul class="who-list">
+            <li>Reads the question, problem, or section aloud.</li>
+            <li>Shares what they think it means.</li>
+          </ul>
+        </div>
+        <div class="who-row">
+          <div class="who-tag b">Partner B</div>
+          <ul class="who-list">
+            <li>Listens and follows along.</li>
+            <li>Adds an idea, asks a question, or explains their thinking.</li>
+          </ul>
+        </div>
+        <div class="switch-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B87A17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Then switch! Partner B reads first next time.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-badge badge-care">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A03F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-4-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5z"/></svg>
+          </div>
+          <h3 class="card-title">When discussing</h3>
+        </div>
+        <p class="card-flow">Think &rarr; share &rarr; listen &rarr; respond</p>
+
+        <ol class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-text">Both partners think about the problem first.</div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-text">Partner A shares their thinking.</div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-text">Partner B listens and responds.</div></li>
+          <li class="step"><div class="step-num">4</div><div class="step-text">Partners compare their ideas.</div></li>
+          <li class="step"><div class="step-num">5</div><div class="step-text">Partners agree on an answer they can both explain.</div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="writing">
+      <div class="writing-top">
+        <div class="writing-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        </div>
+        <p>When writing: both partners write</p>
+      </div>
+      <div class="writing-grid">
+        <div class="w-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Discuss the problem together.</div>
+        <div class="w-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Explain your reasoning to each other.</div>
+        <div class="w-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Each partner writes in their own notebook.</div>
+        <div class="w-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Both partners should be able to explain the answer.</div>
+        <div class="w-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Help your partner think it through, rather than handing over the answer.</div>
+        <div class="w-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Talk it out before either of you picks up a pencil.</div>
+      </div>
+      <p class="share-line">Share the work &mdash; not just the thinking!</p>
+    </div>
+
+    <div class="board-section">
+      <div class="board-head">
+        <div class="card-badge badge-good">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E5C76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+        </div>
+        <h3 class="card-title">Checking for understanding: whiteboards</h3>
+      </div>
+      <p class="board-flow">Solve &rarr; show &rarr; justify &rarr; wait</p>
+
+      <div class="board-grid">
+        <ul class="board-steps">
+          <li><div class="n">1</div>Discuss the problem with your partner.</li>
+          <li><div class="n">2</div>Write the process on the board &mdash; the steps, calculations, diagram, or evidence you used.</li>
+          <li><div class="n">3</div>Write your final answer.</li>
+          <li><div class="n">4</div>Be ready to justify your answer.</li>
+          <li><div class="n">5</div>Keep your board down until the teacher says the word.</li>
+        </ul>
+        <div>
+          <div class="boards-up">&#128227; &ldquo;Boards up!&rdquo; &mdash; then show together</div>
+          <div class="compare" style="margin-top:12px;">
+            <p class="compare-label">Process + answer</p>
+            <div class="compare-row no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>x = 12</div>
+            <div class="compare-row yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Steps shown, then x = 12</div>
+            <p class="compare-note">Either partner may be asked to explain the work &mdash; both should be ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="phrases-title">Try these when you talk it through</p>
+    <div class="phrase-row">
+      <span class="phrase">&ldquo;I think&hellip; because&hellip;&rdquo;</span>
+      <span class="phrase">&ldquo;How did you get that answer?&rdquo;</span>
+      <span class="phrase">&ldquo;Can you explain that step?&rdquo;</span>
+      <span class="phrase">&ldquo;I agree because&hellip;&rdquo;</span>
+      <span class="phrase">&ldquo;I disagree because&hellip;&rdquo;</span>
+      <span class="phrase">&ldquo;Let's check our work.&rdquo;</span>
+      <span class="phrase">&ldquo;What evidence supports our answer?&rdquo;</span>
+    </div>
+
+    <div class="golden">
+      <div class="golden-top">
+        <div class="golden-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.6L22 9.2l-5.4 4.7L18.2 21 12 17.1 5.8 21l1.6-7.1L2 9.2l7.4-.6z"/></svg>
+        </div>
+        <div class="golden-text">
+          <p class="k">The golden rule</p>
+          <p class="r">Two partners means two active learners.</p>
+        </div>
+      </div>
+      <div class="golden-checks">
+        <div class="g-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><p>Both read</p></div>
+        <div class="g-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-4-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5z"/></svg><p>Both discuss</p></div>
+        <div class="g-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><p>Both write</p></div>
+        <div class="g-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2 1 3 1 5H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2h-.5c0-2 1-3 1-5a4 4 0 0 0-4-4z"/><path d="M9 21h6"/></svg><p>Both think</p></div>
+        <div class="g-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg><p>Both can explain</p></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Everyone thinks &bull; everyone talks &bull; everyone works</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
